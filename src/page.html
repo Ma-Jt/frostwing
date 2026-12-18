@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#243951"><title>凌霄 · 云海试飞</title>
+<style>/*css*/</style></head><body>
+<canvas id="scene" aria-label="凌霄机甲飞行"></canvas>
+<div id="shade"></div>
+<main id="hud">
+<header>
+<svg class="crest" viewBox="0 0 56 48" fill="currentColor" aria-hidden="true"><path d="M1 6l20 7 7 10 7-10 20-7-9 10-10 2-8 13-8-13-10-2zM8 20l11 3 7 12-8-7-5-1zM48 20l-11 3-7 12 8-7 5-1z"/><path fill="#ffe0a5" d="M28 1l3.4 9-3.4 6-3.4-6zM28 34l2 4-2 8-2-8z"/></svg>
+<strong>凌霄</strong><div class="area"><b id="zone">霁雪天港</b><div id="dots">◆ ◇ ◇ ◇ ◇</div></div>
+</header>
+<div id="nav"><div id="tape"></div><div id="bearing">000</div><div id="goal"><i></i><span id="dest"></span> <span id="distance"></span></div></div>
+<nav>
+<button id="auto" class="on" title="巡航演示 / 接管 (C)" aria-label="巡航演示或接管"><svg viewBox="0 0 24 24"><path d="M3 10L21 3l-7 18-3-8-8-3zm8 3L21 3"/></svg></button>
+<button id="map" title="空域地图 (M)" aria-label="打开地图"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg></button>
+<button id="photo" title="拍照 (P)" aria-label="拍照"><svg viewBox="0 0 24 24"><path d="M3 7h4l1.8-3h6.4L17 7h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button id="sound" title="风声 (V)" aria-label="切换风声" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13-1c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/><path id="mute" d="M3 3l18 18"/></svg></button>
+<button id="help" title="操作帮助 (?)" aria-label="操作帮助"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2.4-3 4.5M12 17h.01"/></svg></button>
+</nav>
+<div id="left" class="meter"><div class="label" id="mode">巡航</div><div class="amount"><em id="speed">0</em> KM/H</div><div class="power"><div id="bar"></div></div></div>
+<div id="right" class="meter"><div class="label">海拔</div><div class="amount"><em id="alt">3,589</em> M</div><div class="small"><svg viewBox="0 0 25 12"><path d="M1 11L9 2l7 9m-5-6l4-3 9 9"/></svg> <span id="agl">123</span> M</div></div>
+<div id="intro"><span><kbd>W</kbd> 接管飞行</span><span><kbd>Shift</kbd> 加速</span><span><kbd>C</kbd> 巡航演示</span></div>
+<div id="touch"><div id="stick"><div id="knob"></div></div><div id="pad"><button data-key="Space">升</button><button data-key="KeyQ">降</button><button data-key="ShiftLeft">加速</button><button data-key="KeyS">悬停</button></div></div>
+</main>
+<div id="flash"></div><div id="notice" role="status"></div>
+<div id="overlay" hidden><section role="dialog" aria-modal="true" aria-labelledby="title">
+<button id="close" aria-label="关闭">×</button><h1 id="title"></h1>
+<div id="atlas" hidden><canvas id="chart" width="1100" height="620"></canvas><div id="ports"></div><p>选择地点可直接前往并悬停</p></div>
+<div id="manual" hidden>
+<div id="pcGuide">
+<p><span>接管并向前飞行</span><kbd>W</kbd><span>刹车至悬停</span><kbd>S</kbd></p>
+<p><span>向左 / 向右转</span><kbd>A　D</kbd><span>持续加速</span><kbd>Shift</kbd></p>
+<p><span>升高 / 降低</span><kbd>空格　Q</kbd><span>侧滚</span><kbd>F</kbd></p>
+<p><span>环顾 / 缩放</span><kbd>拖动　滚轮</kbd><span>返回起点</span><kbd>R</kbd></p>
+<p><span>巡航 / 接管</span><kbd>C</kbd><span>空域地图</span><kbd>M</kbd></p>
+<p><span>无界面拍照</span><kbd>P</kbd><span>隐藏仪表</span><kbd>H</kbd></p>
+<p><span>风声开关</span><kbd>V</kbd><span>暂停 / 继续</span><kbd>Esc</kbd></p>
+<small>按 W 起飞后会保持巡航速度，按住 S 减速。按 C 可从头观看自动航线。</small></div>
+<div id="touchGuide">左侧摇杆控制推进、减速和转向，右手拖动画面可环顾四周。按住升降键改变高度。点击右上角的纸飞机可切换巡航演示和手动飞行。</div>
+</div><button id="resume">继续飞行</button></section></div>
+<div id="loading"><b>凌 霄</b><span id="loadText">正在进入云海</span></div>
+<script>window.addEventListener('error',function(e){document.getElementById('loadText').textContent='场景初始化失败，请使用支持 WebGL 2 的新版浏览器。'});</script>
+<script>/*js*/</script></body></html>

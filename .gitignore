@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+*.log
+preview/*.mp4
+preview/*.jpg
+!preview/000.jpg
+!preview/238.jpg
+!preview/424.jpg
+!preview/551.jpg
+!preview/723.jpg
