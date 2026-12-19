@@ -1,16 +1,14 @@
 # 凌霄 · 云海试飞
 
-驾驶机甲从雪山天港俯冲，穿过云海和石峰，在林间悬停，再加速穿过金色塔环。这是一款用 Three.js 制作的第三人称 3D 飞行游戏，下载单个 HTML 文件就能离线游玩。
+**[下载单文件，离线体验 ↓](https://github.com/Ma-Jt/frostwing/releases/latest/download/Frostwing.html)**　·　[在线试玩](https://ma-jt.github.io/frostwing/)　·　[查看 Releases](https://github.com/Ma-Jt/frostwing/releases/latest)
 
-**[下载项目 ZIP](https://github.com/Ma-Jt/frostwing/archive/refs/heads/main.zip)** · [单文件游戏](index.html) · [完整操作与构建说明](docs/guide.md)
+**Frostwing.html**（2.2 MiB）　双击文件，用支持 WebGL 2 的浏览器打开。无需解压或安装。
 
-![机甲在云海上空侧倾加速，远处可见雪峰与金色环塔](preview/238.jpg)
+[![机甲侧倾掠过云海，右侧是金色塔环](preview/238.jpg)](https://ma-jt.github.io/frostwing/)
 
-## 开始飞行
+## 从霁雪天港出发
 
-解压后双击 `index.html`，用支持 WebGL 2 的浏览器打开。也可以单独下载 [index.html](index.html)（约 2.2 MB），无需安装依赖或启动服务器。
-
-打开后会自动巡航。按 **W** 随时接管，按 **C** 从起点重播。第一次飞行可以先沿跑道加速，飞出天港后再转向。
+驾驶机甲从雪山天港俯冲，穿过云海和石峰，在林间悬停，再加速穿过金色塔环。按 **W** 可以随时接管飞行，按 **C** 从雪峰重新出发。第一次试飞可以先跟随自动巡航飞出跑道，再接手转弯。
 
 | 雪峰起飞 · 霁雪天港 | 低空穿越 · 岚桥林谷 |
 | :---: | :---: |
@@ -36,3 +34,5 @@
 机甲、建筑和航线由代码生成，天空、岩壁和冷杉使用 ImageGen 生成的贴图。项目内含 [Three.js r169 及其 MIT 许可](vendor/THREE-LICENSE.txt)。修改源码后，在项目根目录运行 `node build.mjs` 即可重新生成游戏。
 
 飞行采用简化的自动避障。贴近树木、装饰和旋转塔环时，机翼或镜头可能与物体交叠。
+
+[完整操作说明](docs/guide.md)　·　[项目源码 ZIP](https://github.com/Ma-Jt/frostwing/archive/refs/heads/main.zip)

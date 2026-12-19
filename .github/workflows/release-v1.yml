@@ -1,0 +1,42 @@
+name: Publish v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'Ma-Jt/frostwing' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the finished file and publish the first stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v1.0.0 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'v1.0.0 already exists. Leaving it intact.'
+            exit 0
+          fi
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/docs/index.html?ref=$GITHUB_SHA" > 'Frostwing.html'
+          echo '1b1b4c5a0c39f98251f068d5e2ecb42b199e8986c4ca6c190169add1741900a5  Frostwing.html' | sha256sum --check
+          cat > notes.md <<'NOTES'
+          **[Frostwing.html](https://github.com/Ma-Jt/frostwing/releases/download/v1.0.0/Frostwing.html)**（2.2 MiB）
+          
+          双击文件，用支持 WebGL 2 的浏览器打开。无需解压或安装。
+          
+          驾驶机甲从雪山天港俯冲，穿过云海和石峰，在林间悬停，再加速穿过金色塔环。按 **W** 可以随时接管飞行，按 **C** 从雪峰重新出发。
+          
+          [在线试玩](https://ma-jt.github.io/frostwing/)　·　[图文介绍](https://github.com/Ma-Jt/frostwing#readme)
+          
+          <details><summary>SHA-256</summary>
+          
+          `1b1b4c5a0c39f98251f068d5e2ecb42b199e8986c4ca6c190169add1741900a5`
+          
+          </details>
+          NOTES
+          gh release create v1.0.0 'Frostwing.html' --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title '凌霄 · 云海试飞 · v1.0.0' --notes-file notes.md
